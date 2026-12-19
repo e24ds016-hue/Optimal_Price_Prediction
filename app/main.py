@@ -1,7 +1,9 @@
 
 from fastapi import FastAPI
+from app.schemas import ProductInput
+from app.service import predict_price
 
-# Initialize FastAPI application
+# Initialize FastAPI
 app = FastAPI(
     title="Optimal Price Prediction API",
     description="API for predicting optimal product prices using Decision Tree Regression",
@@ -13,4 +15,18 @@ app = FastAPI(
 def home():
     return {
         "message": "Welcome to Optimal Price Prediction API"
+    }
+
+# Prediction endpoint
+@app.post("/predict")
+def predict(product: ProductInput):
+
+    # Convert input into dictionary
+    product_data = product.model_dump()
+
+    # Generate prediction
+    predicted_price = predict_price(product_data)
+
+    return {
+        "predicted_optimal_price_usd": predicted_price
     }
