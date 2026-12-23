@@ -12,6 +12,8 @@ st.title("💰 Optimal Price Prediction")
 st.write("Enter your product details to predict its optimal selling price.")
 
 API_URL = "http://127.0.0.1:8000/predict"
+if "predicted_price" not in st.session_state:
+    st.session_state.predicted_price = None
 
 st.divider()
 
@@ -110,19 +112,19 @@ if submit:
         "day": day
     }
 
+    st.session_state.predicted_price = None
+
     try:
-        response = requests.post(API_URL, json=product_data, timeout=10)
+        response = requests.post(
+            API_URL,
+            json=product_data,
+            timeout=10
+        )
 
         if response.status_code == 200:
             result = response.json()
-            predicted_price = result["predicted_optimal_price_usd"]
-
+            st.session_state.predicted_price = result["predicted_optimal_price_usd"]
             st.success("Prediction Successful!")
-
-            st.metric(
-                "Predicted Optimal Price",
-                f"${predicted_price:,.2f}"
-            )
 
         else:
             st.error(f"API Error: {response.status_code}")
@@ -136,3 +138,14 @@ if submit:
 
     except requests.exceptions.RequestException as e:
         st.error(f"Request error: {e}")
+
+
+if st.session_state.predicted_price is not None:
+
+    st.divider()
+    st.subheader("🎯 Prediction Result")
+
+    st.metric(
+        "Predicted Optimal Price",
+        f"${st.session_state.predicted_price:,.2f}"
+    )
