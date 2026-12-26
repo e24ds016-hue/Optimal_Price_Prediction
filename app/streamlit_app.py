@@ -1,11 +1,19 @@
 
 import streamlit as st
+import sys
+from pathlib import Path
+
+# Add project root to Python path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 st.set_page_config(
     page_title="Optimal Price | Home",
     page_icon="💰",
     layout="wide"
 )
+
+from app.header import render_header
+render_header()
 
 # Custom styling
 st.markdown("""
@@ -47,10 +55,6 @@ st.markdown("""
 }
 </style>
 """, unsafe_allow_html=True)
-
-# Navigation heading
-st.markdown("### 💰 OPTIMAL PRICE")
-st.caption("Intelligent Product Pricing Platform")
 
 st.divider()
 

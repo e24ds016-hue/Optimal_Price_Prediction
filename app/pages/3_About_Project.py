@@ -6,6 +6,9 @@ st.set_page_config(
     page_icon="📘",
     layout="wide"
 )
+from app.header import render_header
+
+render_header()
 
 st.title("📘 About the Project")
 st.write("Learn about the objectives and purpose of OptiPrice.")
@@ -142,7 +145,7 @@ st.divider()
 
 st.markdown("""
 <div style="text-align:center; padding:25px; color:#526879;">
-    <h3>OPTIPRICE</h3>
+    <h3>OPTIMAL PRICE PREDICTION</h3>
     Optimal Price Prediction Using Decision Trees
     <p>Machine Learning Based Product Pricing Application</p>
 </div>

@@ -2,10 +2,13 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="OptiPrice | About Model",
+    page_title="Optimal Price | About Model",
     page_icon="🤖",
     layout="wide"
 )
+from app.header import render_header
+
+render_header()
 
 st.title("🤖 About Our Machine Learning Model")
 st.write("Understand how Optimal Price predicts optimal product prices.")
