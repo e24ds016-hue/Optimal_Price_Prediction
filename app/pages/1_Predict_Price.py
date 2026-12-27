@@ -1,48 +1,59 @@
 
 import streamlit as st
 import requests
+import sys
+from pathlib import Path
+from datetime import datetime
 
-# Page Configuration
-st.set_page_config(
-    page_title="OptiPrice | Predict Price",
-    page_icon="💰",
-    layout="wide"
+sys.path.insert(
+    0,
+    str(Path(__file__).resolve().parents[2])
 )
 
-# Page Heading
-st.title("💰 Optimal Price Prediction")
+from app.header import render_header
+
+render_header()
+
+st.subheader("Enter Your Product Information")
+
 st.write(
-    "Enter your product details to predict its optimal selling price."
+    "Complete the fields below to get an estimated "
+    "optimal selling price."
 )
 
-# FastAPI Backend URL
 API_URL = "http://127.0.0.1:8000/predict"
 
-st.divider()
 
-# Product Input Form
 with st.form("product_form"):
 
-    st.subheader("📦 Product Information")
+    st.markdown("### 📦 Product Information")
 
     col1, col2 = st.columns(2)
 
     with col1:
+
         unit_cost_usd = st.number_input(
-            "Unit Cost (USD)", min_value=0.0, value=50.0
+            "Unit Cost (USD)",
+            min_value=0.0,
+            value=50.0
         )
 
         msrp_usd = st.number_input(
-            "MSRP (USD)", min_value=0.0, value=120.0
+            "MSRP (USD)",
+            min_value=0.0,
+            value=120.0
         )
 
         warehouse_depth_units = st.number_input(
-            "Warehouse Stock", min_value=0.0, value=500.0
+            "Warehouse Stock",
+            min_value=0.0,
+            value=500.0
         )
 
         product_category = st.selectbox(
             "Product Category",
-            ["Beauty", "Electronics", "Fashion", "Grocery", "Home", "Sports"]
+            ["Beauty", "Electronics", "Fashion",
+             "Grocery", "Home", "Sports"]
         )
 
         brand_tier = st.selectbox(
@@ -61,51 +72,66 @@ with st.form("product_form"):
         )
 
     with col2:
+
         competitor_price_index = st.number_input(
-            "Competitor Price Index", value=95.0
+            "Competitor Price Index",
+            value=95.0
         )
 
         demand_strength_score = st.number_input(
-            "Demand Strength Score", value=80.0
+            "Demand Strength Score",
+            value=80.0
         )
 
         brand_strength_score = st.number_input(
-            "Brand Strength Score", value=75.0
+            "Brand Strength Score",
+            value=75.0
         )
 
         price_elasticity_index = st.number_input(
-            "Price Elasticity Index", value=1.2
+            "Price Elasticity Index",
+            value=1.2
         )
 
         trend_score = st.number_input(
-            "Trend Score", value=70.0
+            "Trend Score",
+            value=70.0
         )
 
         promotion_effectiveness_score = st.number_input(
-            "Promotion Effectiveness Score", value=65.0
+            "Promotion Effectiveness Score",
+            value=65.0
         )
 
         channel_strength_score = st.number_input(
-            "Channel Strength Score", value=80.0
+            "Channel Strength Score",
+            value=80.0
         )
 
     st.divider()
 
-    st.subheader("📊 Sales and Market Information")
+    st.markdown("### 📊 Sales and Market Information")
 
     col1, col2 = st.columns(2)
 
     with col1:
+
         monthly_sales_units = st.number_input(
-            "Monthly Sales Units", min_value=0.0, value=1200.0
+            "Monthly Sales Units",
+            min_value=0.0,
+            value=1200.0
         )
 
         inventory_turnover_ratio = st.number_input(
-            "Inventory Turnover Ratio", min_value=0.0, value=5.0
+            "Inventory Turnover Ratio",
+            min_value=0.0,
+            value=5.0
         )
 
         return_rate_pct = st.number_input(
-            "Return Rate (%)", min_value=0.0, value=5.0
+            "Return Rate (%)",
+            min_value=0.0,
+            value=5.0
         )
 
         customer_rating = st.number_input(
@@ -116,16 +142,22 @@ with st.form("product_form"):
         )
 
         marketing_spend_usd = st.number_input(
-            "Marketing Spend (USD)", min_value=0.0, value=5000.0
+            "Marketing Spend (USD)",
+            min_value=0.0,
+            value=5000.0
         )
 
     with col2:
+
         supplier_reliability_score = st.number_input(
-            "Supplier Reliability Score", value=90.0
+            "Supplier Reliability Score",
+            value=90.0
         )
 
         lead_time_days = st.number_input(
-            "Lead Time (Days)", min_value=0.0, value=7.0
+            "Lead Time (Days)",
+            min_value=0.0,
+            value=7.0
         )
 
         discount_pct = st.number_input(
@@ -136,53 +168,68 @@ with st.form("product_form"):
         )
 
         ecommerce_share_pct = st.number_input(
-            "E-commerce Share (%)", value=60.0
+            "E-commerce Share (%)",
+            value=60.0
         )
 
         competitor_count = st.number_input(
-            "Competitor Count", min_value=0.0, value=8.0
+            "Competitor Count",
+            min_value=0.0,
+            value=8.0
         )
 
     st.divider()
 
-    st.subheader("💹 Pricing and Date Information")
+    st.markdown("### 💹 Pricing and Date Information")
 
     col1, col2 = st.columns(2)
 
     with col1:
+
         seasonality_index = st.number_input(
-            "Seasonality Index", value=1.5
+            "Seasonality Index",
+            value=1.5
         )
 
         profit_margin_pct = st.number_input(
-            "Profit Margin (%)", value=25.0
+            "Profit Margin (%)",
+            value=25.0
         )
 
         data_drift_indicator = st.selectbox(
-            "Data Drift Indicator", [0, 1]
+            "Data Drift Indicator",
+            [0, 1]
         )
 
     with col2:
+
         year = st.number_input(
-            "Year", min_value=2000, value=2026
+            "Year",
+            min_value=2000,
+            value=2026
         )
 
         month = st.number_input(
-            "Month", min_value=1, max_value=12, value=12
+            "Month",
+            min_value=1,
+            max_value=12,
+            value=12
         )
 
         day = st.number_input(
-            "Day", min_value=1, max_value=31, value=22
+            "Day",
+            min_value=1,
+            max_value=31,
+            value=27
         )
 
-    # Prediction Button
     submit = st.form_submit_button(
         "🚀 Predict Optimal Price",
         use_container_width=True
     )
 
 
-# Prediction happens ONLY after button submission
+# Prediction
 if submit:
 
     product_data = {
@@ -219,7 +266,10 @@ if submit:
     }
 
     try:
-        with st.spinner("Predicting optimal price..."):
+
+        with st.spinner(
+            "Analyzing product details and predicting price..."
+        ):
 
             response = requests.post(
                 API_URL,
@@ -229,34 +279,54 @@ if submit:
 
         if response.status_code == 200:
 
-            result = response.json()
+            predicted_price = float(
+                response.json()["predicted_optimal_price_usd"]
+            )
 
-            predicted_price = result[
-                "predicted_optimal_price_usd"
-            ]
+            record = {
+                "predicted_price": predicted_price,
+                "product_data": product_data,
+                "created_at": datetime.now().strftime(
+                    "%d %b %Y, %I:%M %p"
+                )
+            }
 
-            st.success("Prediction Successful!")
+            st.session_state["last_prediction"] = record
 
-            st.divider()
+            st.session_state.setdefault(
+                "prediction_history", []
+            ).insert(0, record)
 
-            st.subheader("🎯 Prediction Result")
+            st.success("Prediction completed successfully!")
 
-            st.metric(
-                label="Predicted Optimal Price",
-                value=f"${predicted_price:,.2f}"
+            st.switch_page(
+                "pages/2_Prediction_Result.py"
             )
 
         else:
-            st.error(f"API Error: {response.status_code}")
-            st.json(response.json())
+
+            st.error(
+                f"API Error: {response.status_code}"
+            )
+
+            try:
+                st.json(response.json())
+            except ValueError:
+                st.write(response.text)
 
     except requests.exceptions.ConnectionError:
+
         st.error(
-            "Cannot connect to FastAPI. Please start the backend server."
+            "Cannot connect to FastAPI. "
+            "Please start the backend server."
         )
 
     except requests.exceptions.Timeout:
-        st.error("Request timed out. Please try again.")
+
+        st.error(
+            "Request timed out. Please try again."
+        )
 
     except requests.exceptions.RequestException as e:
+
         st.error(f"Request error: {e}")

@@ -3,138 +3,219 @@ import streamlit as st
 import sys
 from pathlib import Path
 
-# Add project root to Python path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(
+    0,
+    str(Path(__file__).resolve().parent.parent)
+)
 
 st.set_page_config(
-    page_title="Optimal Price | Home",
+    page_title="OptiPrice | Home",
     page_icon="💰",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
 from app.header import render_header
-render_header()
 
-# Custom styling
-st.markdown("""
-<style>
-.stApp {
-    background: linear-gradient(135deg, #F3F7FA, #E5F1F2);
-}
-.block-container {
-    padding-top: 2rem;
-    max-width: 1200px;
-}
-.hero {
-    background: linear-gradient(120deg, #10243A, #087E8B);
-    padding: 55px 40px;
-    border-radius: 20px;
-    color: white;
-    margin-bottom: 25px;
-}
-.hero h1 {
-    color: white !important;
-    font-size: 48px !important;
-}
-.hero p {
-    color: #E0F5F3;
-    font-size: 18px;
-}
-.info-card {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #DCE8EC;
-    min-height: 175px;
-}
-.info-card h3 {
+
+def home_page():
+
+    # Display common heading and theme
+    render_header()
+
+    # Welcome section
+    st.html("""
+    <div style="
+        background: linear-gradient(120deg, #087E8B, #3A9298);
+        padding: 40px;
+        border-radius: 18px;
+        color: white;
+        margin: 15px 0 25px 0;
+    ">
+
+        <div style="
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        ">
+            WELCOME TO OPTIPRICE
+        </div>
+
+        <div style="
+            font-size: 36px;
+            font-weight: 800;
+            margin: 15px 0;
+        ">
+            Make Smarter Pricing Decisions
+        </div>
+
+        <div style="font-size: 17px;">
+            Estimate the optimal selling price of your products
+            using machine learning.
+        </div>
+
+    </div>
+    """)
+
+    # Project introduction
+    st.subheader("A Simpler Way to Estimate Product Prices")
+
+    st.write(
+        "OptiPrice helps retailers and business users "
+        "estimate suitable product selling prices using "
+        "product, cost, demand and market information."
+    )
+
+    # Feature cards
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.html("""
+        <div style="
+            background: #FFFFFF;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #C8D8D8;
+            min-height: 130px;
+        ">
+            <h3 style="color: #087E8B;">📦 Product Details</h3>
+            <p>Enter your product and market information.</p>
+        </div>
+        """)
+
+    with col2:
+        st.html("""
+        <div style="
+            background: #FFFFFF;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #C8D8D8;
+            min-height: 130px;
+        ">
+            <h3 style="color: #087E8B;">🌳 Machine Learning</h3>
+            <p>Get a price estimate using the Decision Tree model.</p>
+        </div>
+        """)
+
+    with col3:
+        st.html("""
+        <div style="
+            background: #FFFFFF;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #C8D8D8;
+            min-height: 130px;
+        ">
+            <h3 style="color: #087E8B;">📊 Prediction Results</h3>
+            <p>View and review your predicted product prices.</p>
+        </div>
+        """)
+
+    # How it works section
+    st.subheader("How It Works")
+
+    steps = st.columns(4)
+
+    labels = [
+        "Enter Details",
+        "Submit Form",
+        "Get Prediction",
+        "Review Result"
+    ]
+
+    for i, column in enumerate(steps):
+
+        with column:
+            st.html(f"""
+            <div style="
+                background: #FFFFFF;
+                padding: 20px;
+                border-radius: 12px;
+                border: 1px solid #C8D8D8;
+                text-align: center;
+                min-height: 110px;
+            ">
+                <h2 style="color: #087E8B;">0{i+1}</h2>
+                <p>{labels[i]}</p>
+            </div>
+            """)
+
+    st.write("")
+
+    # Navigate to prediction page
+    if st.button(
+        "Start Price Prediction →",
+        use_container_width=True
+    ):
+        st.switch_page("pages/1_Predict_Price.py")
+
+    # Footer
+    st.caption(
+        "OptiPrice | Optimal Price Prediction Using Decision Tree"
+    )
+
+
+# SIDEBAR PROJECT TITLE
+
+st.sidebar.html("""
+<div style="
+    text-align: center;
+    padding: 15px 5px;
     color: #087E8B;
-}
-.info-card p {
-    color: #40566B;
-}
-</style>
-""", unsafe_allow_html=True)
+">
+    <h3 style="margin-top: 5px;">
+        💰 OPTIMAL PRICE PREDICTION
+    </h3>
 
-st.divider()
-
-# Hero section
-st.markdown("""
-<div class="hero">
-    <h1>Smart Pricing Starts Here.</h1>
-    <p>
-        Discover optimal product prices using Machine Learning.
-        Make smarter pricing decisions with our Decision Tree
-        Regression model.
+    <p style="
+        font-size: 12px;
+        font-weight: 600;
+        color: #526B73;
+        line-height: 1.6;
+    ">
+        OPTIMAL PRICE PREDICTION
+        <br>
+        USING DECISION TREE
     </p>
 </div>
-""", unsafe_allow_html=True)
-
-# Introduction
-st.header("Welcome to OptiPrice")
-st.write("""
-OptiPrice is a Machine Learning based application designed to
-predict the optimal selling price of products using product,
-market and business-related information.
 """)
 
-# Feature cards
-st.subheader("What Can You Do?")
 
-col1, col2, col3 = st.columns(3)
+st.sidebar.divider()
 
-with col1:
-    st.markdown("""
-    <div class="info-card">
-        <h3>💰 Price Prediction</h3>
-        <p>Enter product details and get an estimated optimal price.</p>
-    </div>
-    """, unsafe_allow_html=True)
+# ---------------------------------
+# PAGE NAVIGATION
+# ---------------------------------
 
-with col2:
-    st.markdown("""
-    <div class="info-card">
-        <h3>🤖 Machine Learning</h3>
-        <p>Uses a trained Decision Tree Regression model.</p>
-    </div>
-    """, unsafe_allow_html=True)
+home = st.Page(
+    home_page,
+    title="Home",
+    icon="🏠",
+    default=True
+)
 
-with col3:
-    st.markdown("""
-    <div class="info-card">
-        <h3>📊 Smart Decisions</h3>
-        <p>Understand product pricing through model predictions.</p>
-    </div>
-    """, unsafe_allow_html=True)
+predict = st.Page(
+    "pages/1_Predict_Price.py",
+    title="Predict Price",
+    icon="💰"
+)
 
-st.divider()
+result = st.Page(
+    "pages/2_Prediction_Result.py",
+    title="Prediction Result",
+    icon="📊"
+)
 
-# How it works
-st.header("How It Works")
+history = st.Page(
+    "pages/3_Prediction_History.py",
+    title="Prediction History",
+    icon="🕘"
+)
 
-st.markdown("""
-1. **Enter Product Details** – Provide product and market information.
-2. **Submit Information** – The application sends your inputs to FastAPI.
-3. **Machine Learning Prediction** – The Decision Tree model predicts the price.
-4. **View Result** – Get your predicted optimal product price.
-""")
 
-st.divider()
+# Display navigation menu
+pg = st.navigation(
+    [home, predict, result, history]
+)
 
-# Technology information
-st.subheader("Technologies Used")
-
-col1, col2, col3, col4 = st.columns(4)
-
-col1.info("🐍 Python")
-col2.info("🌳 Decision Tree")
-col3.info("⚡ FastAPI")
-col4.info("🎨 Streamlit")
-
-# Footer
-st.markdown("""
-<div style="text-align:center; padding:25px; color:#526879;">
-    <p>OptiPrice | Optimal Price Prediction Using Decision Trees</p>
-    <p>Machine Learning Based Product Pricing Application</p>
-</div>
-""", unsafe_allow_html=True)
+pg.run()
