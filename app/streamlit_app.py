@@ -3,11 +3,13 @@ import streamlit as st
 import sys
 from pathlib import Path
 
+# Project path
 sys.path.insert(
     0,
     str(Path(__file__).resolve().parent.parent)
 )
 
+# Page configuration
 st.set_page_config(
     page_title="OptiPrice | Home",
     page_icon="💰",
@@ -18,10 +20,11 @@ st.set_page_config(
 from app.header import render_header
 
 
-def home_page():
+# ---------------------------------
+# HOME PAGE
+# ---------------------------------
 
-    # Display common heading and theme
-    render_header()
+def home_page():
 
     # Welcome section
     st.html("""
@@ -32,7 +35,6 @@ def home_page():
         color: white;
         margin: 15px 0 25px 0;
     ">
-
         <div style="
             font-size: 13px;
             letter-spacing: 2px;
@@ -53,7 +55,6 @@ def home_page():
             Estimate the optimal selling price of your products
             using machine learning.
         </div>
-
     </div>
     """)
 
@@ -111,7 +112,7 @@ def home_page():
         </div>
         """)
 
-    # How it works section
+    # How it works
     st.subheader("How It Works")
 
     steps = st.columns(4)
@@ -142,12 +143,12 @@ def home_page():
 
     st.write("")
 
-    # Navigate to prediction page
+    # Prediction page navigation
     if st.button(
         "Start Price Prediction →",
         use_container_width=True
     ):
-        st.switch_page("pages/1_Predict_Price.py")
+        st.switch_page("pages/1_Prediction_Analysis.py")
 
     # Footer
     st.caption(
@@ -155,33 +156,7 @@ def home_page():
     )
 
 
-# SIDEBAR PROJECT TITLE
 
-st.sidebar.html("""
-<div style="
-    text-align: center;
-    padding: 15px 5px;
-    color: #087E8B;
-">
-    <h3 style="margin-top: 5px;">
-        💰 OPTIMAL PRICE PREDICTION
-    </h3>
-
-    <p style="
-        font-size: 12px;
-        font-weight: 600;
-        color: #526B73;
-        line-height: 1.6;
-    ">
-        OPTIMAL PRICE PREDICTION
-        <br>
-        USING DECISION TREE
-    </p>
-</div>
-""")
-
-
-st.sidebar.divider()
 
 # ---------------------------------
 # PAGE NAVIGATION
@@ -194,28 +169,33 @@ home = st.Page(
     default=True
 )
 
-predict = st.Page(
-    "pages/1_Predict_Price.py",
-    title="Predict Price",
-    icon="💰"
-)
-
-result = st.Page(
-    "pages/2_Prediction_Result.py",
-    title="Prediction Result",
+analysis = st.Page(
+    "pages/1_Prediction_Analysis.py",
+    title="Prediction Analysis",
     icon="📊"
 )
 
 history = st.Page(
-    "pages/3_Prediction_History.py",
+    "pages/2_Prediction_History.py",
     title="Prediction History",
     icon="🕘"
 )
 
 
-# Display navigation menu
+# ---------------------------------
+# COMMON HEADER
+# ---------------------------------
+
+render_header()
+
+
+# ---------------------------------
+# RUN APPLICATION
+# ---------------------------------
+
 pg = st.navigation(
-    [home, predict, result, history]
+    [home, analysis, history],
+    position="sidebar"
 )
 
 pg.run()
